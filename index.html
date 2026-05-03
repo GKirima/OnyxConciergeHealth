@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onyx Concierge Health LLC</title>
+  <link rel="icon" type="image/jpg" href="Images/logo_image.jpg" />
+  <link rel="stylesheet" href="Assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="Images/logo_image.jpg" alt="Onyx Concierge Health Logo" />
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="dropdown">
+            <a href="services.html" class="nav-link">Services <i class="fa fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="services.html#podiatry">Foot &amp; Nail Care</a></li>
+              <li><a href="services.html#postop">Post-Op Care</a></li>
+              <li><a href="services.html#iv">IV Therapy &amp; Wellness</a></li>
+              <li><a href="services.html#inhome">In-Home Nursing Care</a></li>
+              <li><a href="services.html#privateduty">Private Duty Nursing</a></li>
+            </ul>
+          </li>
+          <li><a href="faq.html" class="nav-link">FAQ</a></li>
+          <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="btn btn-gold nav-cta">Book Appointment</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <img src="Images/Hero_image.jpeg" alt="" class="hero-bg" />
+    <div class="hero-overlay"></div>
+    <div class="hero-brand-animate" id="heroBrand">
+      <span class="pass pass-1">Welcome to Onyx Concierge Health. Your Trusted Personalized Care Provider</span>
+      <span class="pass pass-2">Welcome to Onyx Concierge Health. Your Trusted Personalized Care Provider</span>
+      <span class="pass-3-left">Welcome to Onyx Concierge Health.</span>
+      <span class="pass-3-right">Your Trusted Personalized Care Provider</span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa fa-shield-halved"></i> Licensed &amp; Insured Nursing Care</div>
+      <h1>Concierge Nursing.<br /><span>Delivered with Precision,<br />Privacy, and Care.</span></h1>
+      <p>Premium in-home nursing services tailored to your recovery, wellness, and ongoing care needs — delivered wherever you are most comfortable.</p>
+      <ul class="hero-pillars">
+        <li><i class="fa fa-check-circle"></i> Clinical Precision</li>
+        <li><i class="fa fa-check-circle"></i> Calm, Attentive Presence</li>
+        <li><i class="fa fa-check-circle"></i> Absolute Discretion</li>
+      </ul>
+      <blockquote>"Private, in-home nursing care delivered at a higher standard."</blockquote>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-gold">Book Appointment</a>
+        <a href="services.html" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><a href="#whoweare"><i class="fa fa-chevron-down"></i></a></div>
+  </section>
+
+  <!-- ===== WHO WE ARE ===== -->
+  <section id="whoweare" class="who-we-are">
+    <div class="container two-col">
+      <div class="col-text">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Care That Comes <span>to You</span></h2>
+        <div class="divider"></div>
+        <p>OnyxConcierge Health brings professional nursing care directly to your home, hotel, or residence across the Pacific Northwest. We combine strong clinical expertise with a calm, concierge-style experience designed for clients who value privacy, comfort, and high-quality care.</p>
+        <p>Every visit is unhurried, personalized, and delivered with the discretion and professionalism you deserve.</p>
+        <a href="about.html" class="btn btn-sage">Our Full Story</a>
+      </div>
+      <div class="col-image">
+        <div class="image-frame">
+          <img src="Images/personalized.jpeg" alt="Onyx Concierge Health personalized in-home care" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES OVERVIEW ===== -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Specialized <span>Nursing Services</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Every service is private-pay, flexible, and delivered at your location — no waiting rooms, no rushed appointments.</p>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-shoe-prints"></i></div>
+          <h3>Foot &amp; Nail Care</h3>
+          <p>Professional foot care focused on comfort, hygiene, and long-term mobility. Ideal for seniors, diabetic clients, and those with limited mobility.</p>
+          <ul class="service-list">
+            <li>Nail trimming &amp; shaping</li>
+            <li>Thick nail reduction</li>
+            <li>Corn &amp; callus management</li>
+            <li>Foot assessments &amp; education</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline-dark">Book Appointment</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-heart-pulse"></i></div>
+          <h3>Post-Operative Care</h3>
+          <p>Safe, professional support for your recovery after surgery — cosmetic, orthopedic, or bariatric — in the comfort of your home.</p>
+          <ul class="service-list">
+            <li>Wound observation &amp; care</li>
+            <li>Medication support</li>
+            <li>Recovery monitoring</li>
+            <li>Discharge instruction coordination</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline-dark">Book Appointment</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-droplet"></i></div>
+          <h3>IV Therapy &amp; Wellness</h3>
+          <p>Hydration and wellness-focused IV care administered privately and professionally in your chosen environment.</p>
+          <ul class="service-list">
+            <li>Hydration therapy</li>
+            <li>Recovery support infusions</li>
+            <li>Energy &amp; wellness infusions</li>
+            <li>Physician-directed protocols</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline-dark">Book Appointment</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-house-medical"></i></div>
+          <h3>In-Home Nursing Care</h3>
+          <p>Ongoing or scheduled nursing support tailored to your individual health needs and care plan.</p>
+          <ul class="service-list">
+            <li>Chronic condition support</li>
+            <li>Health monitoring</li>
+            <li>Care planning</li>
+            <li>Scheduled nursing visits</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline-dark">Book Appointment</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-user-nurse"></i></div>
+          <h3>Private Duty Nursing</h3>
+          <p>High-level, dedicated one-on-one nursing care for clients requiring continuous or intensive support.</p>
+          <ul class="service-list">
+            <li>One-on-one nursing care</li>
+            <li>Extended care sessions</li>
+            <li>Personalized health support</li>
+            <li>Flexible scheduling</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline-dark">Book Appointment</a>
+        </div>
+
+      </div>
+      <div class="services-cta">
+        <a href="services.html" class="btn btn-sage">View All Services in Detail</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-us">
+    <div class="container">
+      <span class="section-label">Why Onyx</span>
+      <h2 class="section-title">A Higher <span>Standard of Care</span></h2>
+      <div class="divider"></div>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fa fa-lock"></i>
+          <h4>Privacy &amp; Discretion</h4>
+          <p>Your care is confidential. We serve clients who value absolute privacy in every interaction.</p>
+        </div>
+        <div class="why-card">
+          <i class="fa fa-calendar-check"></i>
+          <h4>Flexible Scheduling</h4>
+          <p>We work around your schedule — evenings, weekends, and same-week appointments available.</p>
+        </div>
+        <div class="why-card">
+          <i class="fa fa-stethoscope"></i>
+          <h4>Clinical Excellence</h4>
+          <p>Every service is delivered by licensed nursing professionals with evidence-based practice.</p>
+        </div>
+        <div class="why-card">
+          <i class="fa fa-location-dot"></i>
+          <h4>We Come to You</h4>
+          <p>Home, hotel, assisted living, or private residence — anywhere in the Pacific Northwest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHO WE SERVE ===== -->
+  <section class="serve-section">
+    <div class="container">
+      <span class="section-label">Our Clients</span>
+      <h2 class="section-title">Who We <span>Serve</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Click any client type to learn more about how we support them.</p>
+      <div class="serve-tags">
+        <span class="serve-tag" data-key="postsurgery">Post-Surgery Patients</span>
+        <span class="serve-tag" data-key="cosmetic">Cosmetic Recovery</span>
+        <span class="serve-tag" data-key="orthopedic">Orthopedic Recovery</span>
+        <span class="serve-tag" data-key="bariatric">Bariatric Recovery</span>
+        <span class="serve-tag" data-key="professionals">Busy Professionals</span>
+        <span class="serve-tag" data-key="seniors">Aging Parents &amp; Seniors</span>
+        <span class="serve-tag" data-key="assisted">Assisted Living Residents</span>
+        <span class="serve-tag" data-key="referrals">Provider Referrals</span>
+        <span class="serve-tag" data-key="diabetic">Diabetic Clients</span>
+        <span class="serve-tag" data-key="wellness">Wellness Clinic Referrals</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVE MODAL ===== -->
+  <div id="serve-modal" class="serve-modal hidden">
+    <div class="serve-modal-box">
+      <button class="serve-modal-close"><i class="fa fa-xmark"></i></button>
+      <div class="serve-modal-icon"><i id="modal-icon" class="fa fa-user"></i></div>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <ul id="modal-list" class="service-list modal-list"></ul>
+      <a href="contact.html" class="btn btn-gold">Book Appointment</a>
+    </div>
+  </div>
+
+  <!-- ===== SERVING AREA ===== -->
+  <section class="serving-area">
+    <div class="container">
+      <span class="section-label">Where We Serve</span>
+      <h2 class="section-title">Proudly Serving the <span>Pacific Northwest</span></h2>
+      <div class="divider"></div>
+      <div class="area-grid">
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Fife, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Tacoma, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Puyallup, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Federal Way, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Auburn, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Renton, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Seattle, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Bellevue, WA</span></div>
+        <div class="area-card"><i class="fa fa-location-dot"></i><span>Olympia, WA</span></div>
+        <div class="area-card area-card-more"><i class="fa fa-map"></i><span>&amp; Surrounding Areas</span></div>
+      </div>
+      <p class="area-note">Not sure if we serve your area? <a href="contact.html">Contact us</a> to confirm availability.</p>
+    </div>
+  </section>
+
+  <!-- ===== VIDEO SECTION ===== -->
+  <section class="video-section">
+    <div class="container">
+      <span class="section-label">See Our Care</span>
+      <h2 class="section-title">Experience <span>Onyx in Action</span></h2>
+      <div class="divider"></div>
+      <div class="video-grid">
+        <div class="video-placeholder">
+          <div class="video-thumb">
+            <i class="fa fa-circle-play"></i>
+            <p>Our Story — Coming Soon</p>
+          </div>
+        </div>
+        <div class="video-placeholder">
+          <div class="video-thumb">
+            <i class="fa fa-circle-play"></i>
+            <p>What to Expect — Coming Soon</p>
+          </div>
+        </div>
+        <div class="video-placeholder">
+          <div class="video-thumb">
+            <i class="fa fa-circle-play"></i>
+            <p>Client Testimonials — Coming Soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <h2>Ready to Experience <span>Concierge Nursing?</span></h2>
+      <p>Explore our services, learn our story, or reach out to book your first appointment.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-gold">Book Appointment</a>
+        <a href="about.html" class="btn btn-outline">About Us</a>
+        <a href="faq.html" class="btn btn-outline">Read FAQ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="Images/logo_image.jpg" alt="Onyx Concierge Health" class="footer-logo" />
+          <p>Premium concierge nursing care delivered with precision, privacy, and compassion — across the Pacific Northwest.</p>
+          <div class="social-links">
+            <a href="https://facebook.com/onyxconciergehealth" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com/onyxconciergehealth" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/onyxconciergehealth" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="services.html#podiatry">Podiatry &amp; Foot Care</a></li>
+            <li><a href="services.html#postop">Post-Operative Care</a></li>
+            <li><a href="services.html#iv">IV Therapy &amp; Wellness</a></li>
+            <li><a href="services.html#inhome">In-Home Nursing Care</a></li>
+            <li><a href="services.html#privateduty">Private Duty Nursing</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fa fa-location-dot"></i> 2211 62nd Ave E, Unit 14-301<br />Fife, WA 98424</p>
+          <p><i class="fa fa-phone"></i> <a href="tel:+14253096296">(425) 309-6296</a></p>
+          <p><i class="fa fa-envelope"></i> <a href="mailto:info@onyxhealth.com">info@onyxhealth.com</a></p>
+          <p><i class="fa fa-clock"></i> Mon–Fri: 7AM–5PM<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sat: 10AM–4PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2025 OnyxConcierge Health LLC. All rights reserved.</p>
+        <p>Serving the Pacific Northwest — Washington State &amp; surrounding areas.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CHATBOT ===== -->
+  <div id="chatbot-container">
+    <button id="chatbot-toggle" aria-label="Open chat"><i class="fa fa-comment-dots"></i></button>
+    <div id="chatbot-window" class="hidden">
+      <div class="chatbot-header">
+        <span><i class="fa fa-user-nurse"></i> Onyx Health Assistant</span>
+        <button id="chatbot-close"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="chatbot-body" id="chatbot-body">
+        <div class="chat-msg bot">Hello! I'm the Onyx Health Assistant. How can I help you today?</div>
+      </div>
+      <div class="chatbot-input">
+        <input type="text" id="chatbot-input" placeholder="Type your message..." />
+        <button id="chatbot-send"><i class="fa fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="Assets/js/main.js"></script>
+</body>
+</html>

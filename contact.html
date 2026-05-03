@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Onyx Concierge Health LLC</title>
+  <link rel="icon" type="image/jpg" href="Images/logo_image.jpg" />
+  <link rel="stylesheet" href="Assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="Images/logo_image.jpg" alt="Onyx Concierge Health Logo" />
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="dropdown">
+            <a href="services.html" class="nav-link">Services <i class="fa fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="services.html#podiatry">Foot &amp; Nail Care</a></li>
+              <li><a href="services.html#postop">Post-Op Care</a></li>
+              <li><a href="services.html#iv">IV Therapy &amp; Wellness</a></li>
+              <li><a href="services.html#inhome">In-Home Nursing Care</a></li>
+              <li><a href="services.html#privateduty">Private Duty Nursing</a></li>
+            </ul>
+          </li>
+          <li><a href="faq.html" class="nav-link">FAQ</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact Us</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="btn btn-gold nav-cta">Book Appointment</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <img src="Images/Hero_image.jpeg" alt="" class="page-hero-bg" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Contact Us</span>
+      <h1>Let's Talk About <span>Your Care</span></h1>
+      <p>Reach out to book a visit, ask a question, or discuss a personalized care plan.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT MAIN ===== -->
+  <section class="contact-section contact-page">
+    <div class="container two-col">
+
+      <div class="col-text">
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title">We're Here <span>for You</span></h2>
+        <div class="divider"></div>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fa fa-phone"></i>
+            <div>
+              <strong>Phone</strong>
+              <a href="tel:+14253096296">(425) 309-6296</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fa fa-envelope"></i>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:info@onyxhealth.com">info@onyxhealth.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fa fa-clock"></i>
+            <div>
+              <strong>Hours</strong>
+              <span>Monday – Friday: 7:00 AM – 5:00 PM</span>
+              <span>Saturday: 10:00 AM – 4:00 PM</span>
+              <span>Sunday: Closed</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fa fa-location-dot"></i>
+            <div>
+              <strong>Address</strong>
+              <span>2211 62nd Ave E, Unit 14-301</span>
+              <span>Fife, WA 98424</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://facebook.com/onyxconciergehealth" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com/onyxconciergehealth" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com/company/onyxconciergehealth" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+
+        <div class="contact-note">
+          <i class="fa fa-lock"></i>
+          <p>All inquiries are handled with complete confidentiality in accordance with HIPAA standards.</p>
+        </div>
+      </div>
+
+      <div class="col-form">
+        <form class="contact-form" id="contactForm">
+          <h3>Book an Appointment or Send a Message</h3>
+          <div class="form-group">
+            <input type="text" id="name" name="name" placeholder="Your Full Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" name="email" placeholder="Your Email Address" required />
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" />
+          </div>
+          <div class="form-group">
+            <select id="service" name="service">
+              <option value="" disabled selected>Select a Service</option>
+              <option>Podiatry &amp; Foot Care</option>
+              <option>Post-Operative Care</option>
+              <option>IV Therapy &amp; Wellness</option>
+              <option>In-Home Nursing Care</option>
+              <option>Private Duty Nursing</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <input type="text" id="location" name="location" placeholder="Your City / Location (optional)" />
+          </div>
+          <div class="form-group">
+            <textarea id="message" name="message" rows="5" placeholder="Tell us about your care needs or ask a question..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold full-width">Send Message <i class="fa fa-paper-plane"></i></button>
+          <p class="form-note"><i class="fa fa-lock"></i> Your information is private and secure.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MAP PLACEHOLDER ===== -->
+  <section class="map-section">
+    <div class="container">
+      <span class="section-label">Our Location</span>
+      <h2 class="section-title">Find <span>Us</span></h2>
+      <div class="divider"></div>
+      <div class="map-wrapper">
+        <iframe
+          title="Onyx Concierge Health Location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2699.5!2d-122.3515!3d47.2365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s2211+62nd+Ave+E%2C+Fife%2C+WA+98424!5e0!3m2!1sen!2sus!4v1"
+          width="100%"
+          height="400"
+          style="border:0; border-radius: 4px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="Images/logo_image.jpg" alt="Onyx Concierge Health" class="footer-logo" />
+          <p>Premium concierge nursing care delivered with precision, privacy, and compassion — wherever you call home.</p>
+          <div class="social-links">
+            <a href="https://facebook.com/onyxconciergehealth" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com/onyxconciergehealth" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/onyxconciergehealth" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="services.html#podiatry">Podiatry &amp; Foot Care</a></li>
+            <li><a href="services.html#postop">Post-Operative Care</a></li>
+            <li><a href="services.html#iv">IV Therapy &amp; Wellness</a></li>
+            <li><a href="services.html#inhome">In-Home Nursing Care</a></li>
+            <li><a href="services.html#privateduty">Private Duty Nursing</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fa fa-location-dot"></i> 2211 62nd Ave E, Unit 14-301<br />Fife, WA 98424</p>
+          <p><i class="fa fa-phone"></i> <a href="tel:+14253096296">(425) 309-6296</a></p>
+          <p><i class="fa fa-envelope"></i> <a href="mailto:info@onyxhealth.com">info@onyxhealth.com</a></p>
+          <p><i class="fa fa-clock"></i> Mon–Fri: 7AM–5PM<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sat: 10AM–4PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2025 OnyxConcierge Health LLC. All rights reserved.</p>
+        <p>Serving Fife, Tacoma, and surrounding areas in Washington State.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CHATBOT ===== -->
+  <div id="chatbot-container">
+    <button id="chatbot-toggle" aria-label="Open chat"><i class="fa fa-comment-dots"></i></button>
+    <div id="chatbot-window" class="hidden">
+      <div class="chatbot-header">
+        <span><i class="fa fa-user-nurse"></i> Onyx Health Assistant</span>
+        <button id="chatbot-close"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="chatbot-body" id="chatbot-body">
+        <div class="chat-msg bot">Hello! I'm the Onyx Health Assistant. How can I help you today?</div>
+      </div>
+      <div class="chatbot-input">
+        <input type="text" id="chatbot-input" placeholder="Type your message..." />
+        <button id="chatbot-send"><i class="fa fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="Assets/js/main.js"></script>
+</body>
+</html>
