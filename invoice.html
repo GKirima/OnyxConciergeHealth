@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice | Onyx Concierge Health LLC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #e8e8e8;
+      padding: 2rem;
+      color: #1a1a1a;
+    }
+
+    .page {
+      width: 850px;
+      min-height: 1050px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    }
+
+    /* WATERMARK */
+    .watermark {
+      position: absolute;
+      inset: 0;
+      background: url('Images/Hero_image.jpeg') center/cover no-repeat;
+      opacity: 0.10;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content { position: relative; z-index: 1; }
+
+    /* HEADER */
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #1a1a1a;
+      margin-bottom: 0;
+    }
+
+    .brand-block img {
+      height: 72px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .brand-block h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-block p {
+      font-size: 0.75rem;
+      color: #666;
+      line-height: 1.55;
+      margin-top: 0.2rem;
+    }
+
+    .brand-block p span {
+      color: #c9a84c;
+      font-weight: 700;
+    }
+
+    .invoice-label-block { text-align: right; }
+
+    .invoice-label-block h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .header-meta-table { margin-top: 0.5rem; border-collapse: collapse; width: 100%; }
+    .header-meta-table tr { border-bottom: 1px solid #ddd; }
+    .hmt-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d9b76;
+      padding: 0.25rem 0.4rem 0.25rem 0;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .hmt-value {
+      font-size: 0.82rem;
+      color: #1a1a1a;
+      padding: 0.25rem 0 0.25rem 0.6rem;
+      min-width: 120px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .gold-bar {
+      height: 3px;
+      background: linear-gradient(to right, #c9a84c, #7d9b76);
+      border-radius: 2px;
+      margin-bottom: 0.4rem;
+      margin-top: 0;
+    }
+
+    /* BILL TO */
+    .invoice-meta {
+      margin-bottom: 1rem;
+      padding: 0.85rem 1.25rem;
+      background: #f5f0e8;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      border-radius: 4px;
+      border-left: 4px solid #c9a84c;
+    }
+
+    .meta-block h4 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #7d9b76;
+      margin-bottom: 0.5rem;
+    }
+
+    .bill-to-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 2rem;
+    }
+
+    .bill-field {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bill-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #7d9b76;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .bill-line {
+      flex: 1;
+      border-bottom: 1px solid #bbb;
+      height: 1.2rem;
+      display: block;
+      min-width: 100px;
+    }
+
+    /* SERVICES TABLE */
+    .table-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    thead tr {
+      background: #1a1a1a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color: #ffffff;
+    }
+
+    thead th {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-align: left;
+    }
+
+    thead th:last-child, thead th:nth-child(3), thead th:nth-child(4) {
+      text-align: right;
+    }
+
+    tbody tr { border-bottom: 1px solid #ede7d9; }
+    tbody tr:nth-child(even) {
+      background: #faf8f4;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    tbody td {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.85rem;
+      color: #333;
+      vertical-align: middle;
+    }
+
+    tbody td:nth-child(3), tbody td:nth-child(4), tbody td:last-child {
+      text-align: right;
+    }
+
+    tbody td.service-name { font-weight: 700; color: #1a1a1a; }
+    tbody td.service-desc { font-size: 0.8rem; color: #888; }
+
+    tfoot tr { border-top: 2px solid #1a1a1a; }
+
+    /* TOTALS */
+    .totals-section {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .totals-table { width: 280px; border-collapse: collapse; }
+    .totals-table tr td {
+      padding: 0.3rem 0.4rem;
+      font-size: 0.85rem;
+    }
+    .totals-table tr td:first-child { text-align: left; width: 60%; }
+    .totals-table tr td:last-child { text-align: right; font-weight: 700; width: 40%; }
+
+    .totals-table .subtotal td { color: #555; }
+    .totals-table .tax td { color: #555; }
+
+    .totals-table .total-row {
+      background: #f5f0e8;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      border-radius: 3px;
+      border: 2px solid #c9a84c;
+    }
+
+    .totals-table .total-row td {
+      color: #1a1a1a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.5rem 0.6rem;
+    }
+
+    .totals-table .total-row td:first-child { color: #7d9b76; }
+
+    /* NOTES & PAYMENT */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .notes-block, .payment-block {
+      background: #f5f0e8;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+    }
+
+    .notes-block h4, .payment-block h4 {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #7d9b76;
+      margin-bottom: 0.4rem;
+    }
+
+    .notes-block p, .payment-block p {
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .payment-block .pay-method {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-top: 0.3rem;
+    }
+
+    .pay-dot {
+      width: 7px; height: 7px;
+      background: #c9a84c;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* SIGNATURE */
+    .signature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .sig-block { border-top: 1px solid #ccc; padding-top: 0.4rem; }
+
+    .sig-block p {
+      font-size: 0.75rem;
+      color: #999;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+    .invoice-footer {
+      border-top: 1px solid #ede7d9;
+      padding-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .invoice-footer p {
+      font-size: 0.7rem;
+      color: #aaa;
+      line-height: 1.45;
+    }
+
+    .invoice-footer .thank-you {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      color: #c9a84c;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .status-unpaid { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+    .status-paid { background: #d1e7dd; color: #0f5132; border: 1px solid #7d9b76; }
+    .status-due { background: #f8d7da; color: #842029; border: 1px solid #f5c2c7; }
+
+    /* PRINT */
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; width: 100%; padding: 1.2rem 2.5rem; }
+      .no-print { display: none; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      @page {
+        margin: 0;
+        size: A4;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRINT BUTTON -->
+  <div class="no-print" style="text-align:center; margin-bottom:1.5rem;">
+    <button onclick="window.print()" style="background:#1a1a1a; color:#c9a84c; border:none; padding:0.75rem 2.5rem; font-family:'Lato',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; border-radius:3px; cursor:pointer;">
+      ⬇ Save / Print as PDF
+    </button>
+  </div>
+
+  <div class="page">
+
+    <!-- WATERMARK -->
+    <div class="watermark"></div>
+
+    <div class="content">
+
+      <!-- HEADER -->
+      <div class="invoice-header">
+        <div class="brand-block">
+          <img src="Images/logo_image.jpg" alt="Onyx Concierge Health Logo" />
+          <h1>OnyxConcierge Health LLC</h1>
+          <p>
+            2211 62nd Ave E, Unit 14-301<br />
+            Fife, WA 98424<br />
+            <span>P:</span> (425) 309-6296 &nbsp;|&nbsp; <span>E:</span> info@onyxconciergehealth.com<br />
+            www.onyxconciergehealth.com
+          </p>
+        </div>
+        <div class="invoice-label-block">
+          <h2>Invoice</h2>
+          <table class="header-meta-table" style="margin-top:0.4rem;">
+            <tr>
+              <td class="hmt-label">Invoice No.</td>
+              <td class="hmt-value">&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="hmt-label">Invoice Date</td>
+              <td class="hmt-value">&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="hmt-label">Due Date</td>
+              <td class="hmt-value">&nbsp;</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="gold-bar"></div>
+
+      <!-- BILL TO -->
+      <div class="invoice-meta">
+        <div class="meta-block" style="grid-column: 1 / -1;">
+          <h4>Bill To</h4>
+          <div class="bill-to-grid">
+            <div class="bill-field">
+              <span class="bill-label">Client Name:</span>
+              <span class="bill-line"></span>
+            </div>
+            <div class="bill-field">
+              <span class="bill-label">Street Address:</span>
+              <span class="bill-line"></span>
+            </div>
+            <div class="bill-field">
+              <span class="bill-label">City, State ZIP:</span>
+              <span class="bill-line"></span>
+            </div>
+            <div class="bill-field">
+              <span class="bill-label">Email:</span>
+              <span class="bill-line"></span>
+            </div>
+            <div class="bill-field">
+              <span class="bill-label">Phone:</span>
+              <span class="bill-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES TABLE -->
+      <div class="table-title">Services Rendered</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:38%">Service Description</th>
+            <th style="width:20%">Date of Service</th>
+            <th style="width:10%">Qty</th>
+            <th style="width:16%">Unit Price</th>
+            <th style="width:16%">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="height:34px; border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td></td></tr>
+          <tr><td style="height:34px; border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td></td></tr>
+          <tr><td style="height:34px; border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td></td></tr>
+          <tr><td style="height:34px; border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td></td></tr>
+          <tr><td style="height:34px; border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td style="border-right:1px solid #ede7d9;"></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <!-- TOTALS -->
+      <div class="totals-section">
+        <table class="totals-table">
+          <tr class="subtotal">
+            <td>Subtotal</td>
+            <td></td>
+          </tr>
+          <tr class="tax">
+            <td>Tax (0%)</td>
+            <td></td>
+          </tr>
+          <tr class="tax">
+            <td>Discount</td>
+            <td></td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Due</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- NOTES & PAYMENT -->
+      <div class="bottom-grid">
+        <div class="notes-block">
+          <h4>N O T E S</h4>
+          <p>Thank you for trusting Onyx Concierge Health with your care. All services are private-pay. Payment is due within 14 days of invoice date. Please retain this invoice for your records.</p>
+        </div>
+        <div class="payment-block">
+          <h4>P A Y M E N T &nbsp; M E T H O D S</h4>
+          <div class="pay-method"><span class="pay-dot"></span> Cash</div>
+          <div class="pay-method"><span class="pay-dot"></span> Check (payable to OnyxConcierge Health LLC)</div>
+          <div class="pay-method"><span class="pay-dot"></span> Zelle — Code: nn041922 | Onyx Concierge Health LLC</div>
+          <div class="pay-method"><span class="pay-dot"></span> Credit / Debit Card</div>
+        </div>
+      </div>
+
+      <!-- SIGNATURE -->
+      <div class="signature-row">
+        <div class="sig-block">
+          <p>A U T H O R I Z E D &nbsp; S I G N A T U R E</p>
+        </div>
+        <div class="sig-block">
+          <p>C L I E N T &nbsp; A C K N O W L E D G M E N T</p>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="invoice-footer">
+        <div>
+          <p>OnyxConcierge Health LLC &nbsp;|&nbsp; 2211 62nd Ave E, Unit 14-301, Fife, WA 98424</p>
+          <p>(425) 309-6296 &nbsp;|&nbsp; info@onyxconciergehealth.com</p>
+        </div>
+        <div class="thank-you">Thank you for choosing Onyx.</div>
+      </div>
+
+    </div><!-- end content -->
+  </div><!-- end page -->
+
+</body>
+</html>
